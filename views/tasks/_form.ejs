@@ -1,0 +1,17 @@
+<div class="mb-3">
+  <label class="form-label" for="title">Title</label>
+  <input class="form-control" id="title" name="title" required maxlength="120" value="<%= task.title || '' %>">
+</div>
+<div class="mb-3">
+  <label class="form-label" for="description">Description</label>
+  <textarea class="form-control" id="description" name="description" rows="4" maxlength="1000"><%= task.description || '' %></textarea>
+</div>
+<div class="mb-3">
+  <label class="form-label" for="status">Status</label>
+  <select class="form-select" id="status" name="status">
+    <% const selectedStatus = task.status || "pending"; %>
+    <option value="pending" <%= selectedStatus === "pending" ? "selected" : "" %>>Pending</option>
+    <option value="in-progress" <%= selectedStatus === "in-progress" ? "selected" : "" %>>In progress</option>
+    <option value="completed" <%= selectedStatus === "completed" ? "selected" : "" %>>Completed</option>
+  </select>
+</div>
